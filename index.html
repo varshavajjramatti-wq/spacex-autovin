@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpaceX Automation | Automated Parking Systems</title>
+
+    <meta name="description"
+          content="SpaceX Automation - Compact, efficient and reliable automated parking systems. Rotary, Puzzle, Tower and Stacker parking solutions.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #111619;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(17, 22, 25, 0.97);
+            border-bottom: 1px solid #333;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd21c;
+        }
+
+        .nav-logo span {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ffd21c;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            background:
+                linear-gradient(rgba(10, 14, 16, 0.88),
+                rgba(10, 14, 16, 0.95));
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .small-title {
+            color: #ffd21c;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(45px, 7vw, 85px);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            color: #ffd21c;
+        }
+
+        .hero p {
+            color: #c9c9c9;
+            font-size: 20px;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #ffd21c;
+            color: #111;
+        }
+
+        .btn-primary:hover {
+            background: #ffffff;
+        }
+
+        .btn-outline {
+            border: 1px solid #ffd21c;
+            color: #ffd21c;
+        }
+
+        .btn-outline:hover {
+            background: #ffd21c;
+            color: #111;
+        }
+
+        /* COMMON */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #aaa;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #171d20;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-container p {
+            color: #cfcfcf;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ffd21c;
+            font-weight: bold;
+        }
+
+        /* SERVICES */
+
+        .services {
+            background: #101416;
+        }
+
+        .service-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #1c2327;
+            border: 1px solid #30383d;
+            padding: 35px 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: #ffd21c;
+        }
+
+        .service-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            color: #ffd21c;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* WHY US */
+
+        .why-us {
+            background: #171d20;
+        }
+
+        .why-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .why-card {
+            padding: 30px;
+            border-left: 3px solid #ffd21c;
+            background: #20272b;
+        }
+
+        .why-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #0d1113;
+        }
+
+        .contact-container {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            margin: 20px 0;
+        }
+
+        .contact-item strong {
+            color: #ffd21c;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: #ffd21c;
+        }
+
+        /* FORM */
+
+        form {
+            background: #1b2226;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #30383d;
+        }
+
+        form h3 {
+            margin-bottom: 20px;
+            font-size: 25px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            background: #101416;
+            border: 1px solid #3b4449;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #ffd21c;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #ffd21c;
+            color: #111;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #090c0d;
+            padding: 30px 8%;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: #ffd21c;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 70px 7%;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+
+            .service-grid,
+            .why-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="nav-logo">
+        SpaceX <span>Automation</span>
+    </div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Solutions</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            Automated Parking Systems
+        </div>
+
+        <h1>
+            Compact.<br>
+            <span>Efficient.</span><br>
+            Smart.
+        </h1>
+
+        <p>
+            SpaceX Automation provides compact and efficient
+            automated parking solutions designed to maximize
+            space, improve convenience and deliver reliable
+            performance.
+        </p>
+
+        <div class="buttons">
+            <a href="#contact" class="btn btn-primary">
+                Get a Quote
+            </a>
+
+            <a href="#services" class="btn btn-outline">
+                View Solutions
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>About SpaceX Automation</h2>
+        <p>Smart parking. Better use of space.</p>
+    </div>
+
+    <div class="about-container">
+
+        <p>
+            <span class="highlight">SpaceX Automation</span>
+            specializes in automated parking systems and
+            compact parking solutions.
+        </p>
+
+        <p>
+            Our systems are designed to help businesses,
+            residential projects and commercial developments
+            make better use of limited parking space.
+        </p>
+
+        <p>
+            We focus on
+            <span class="highlight">
+                smart engineering, reliable performance
+                and efficient space utilization.
+            </span>
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <div class="section-title">
+        <h2>Our Parking Solutions</h2>
+        <p>Choose the right automated parking system for your space.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+
+            <div class="service-icon">↻</div>
+
+            <h3>Rotary</h3>
+
+            <p>
+                Automated rotary parking systems
+                designed to maximize vertical parking
+                capacity in limited areas.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">▦</div>
+
+            <h3>Puzzle</h3>
+
+            <p>
+                Flexible puzzle parking solutions
+                that efficiently use available
+                horizontal and vertical space.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">▥</div>
+
+            <h3>Tower</h3>
+
+            <p>
+                Vertical automated parking towers
+                offering high-capacity parking
+                within a compact footprint.
+            </p>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-icon">▤</div>
+
+            <h3>Stacker</h3>
+
+            <p>
+                Practical vehicle stacker systems
+                for residential, commercial and
+                space-constrained locations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY US -->
+
+<section class="why-us">
+
+    <div class="section-title">
+        <h2>Why SpaceX Automation?</h2>
+    </div>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <h3>Compact Solutions</h3>
+            <p>
+                Designed to maximize parking capacity
+                without requiring excessive space.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <h3>Smart Engineering</h3>
+            <p>
+                Engineering-focused parking systems
+                designed around practical requirements.
+            </p>
+        </div>
+
+        <div class="why-card">
+            <h3>Reliable Performance</h3>
+            <p>
+                Solutions focused on dependable
+                day-to-day parking operation.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+
+        <h2>Let's Discuss Your Project</h2>
+
+        <p>
+            Have a parking requirement?
+            Send us your enquiry.
+        </p>
+
+    </div>
+
+
+    <div class="contact-container">
+
+
+        <!-- CONTACT DETAILS -->
+
+        <div class="contact-info">
+
+            <h3>K VINAY</h3>
+
+            <p>
+                Founder & Partner
+            </p>
+
+            <div class="contact-item">
+
+                <strong>Phone</strong>
+
+                <a href="tel:+918898017526">
+                    +91 88980 17526
+                </a>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Email</strong>
+
+                <a href="mailto:design.kvinay@gmail.com">
+                    design.kvinay@gmail.com
+                </a>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Address</strong>
+
+                107, Richard Compound,<br>
+                Vasa Patha, Opp. Armstrong Construction (I) Pvt. Ltd.,<br>
+                Vasai East, Palghar - 401208
+            </div>
+
+
+            <div class="contact-item">
+
+                <strong>Website</strong>
+
+                <a href="https://www.spacexautomation.in"
+                   target="_blank">
+                    www.spacexautomation.in
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- ENQUIRY FORM -->
+
+        <form
+            action="YOUR_FORMSPREE_ENDPOINT"
+            method="POST">
+
+            <h3>Send an Enquiry</h3>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number">
+
+            <select name="parking_solution">
+
+                <option value="">
+                    Select Parking Solution
+                </option>
+
+                <option value="Rotary">
+                    Rotary
+                </option>
+
+                <option value="Puzzle">
+                    Puzzle
+                </option>
+
+                <option value="Tower">
+                    Tower
+                </option>
+
+                <option value="Stacker">
+                    Stacker
+                </option>
+
+                <option value="Not Sure">
+                    Not Sure
+                </option>
+
+            </select>
+
+            <textarea
+                name="message"
+                placeholder="Tell us about your parking requirement..."
+                required></textarea>
+
+            <button
+                type="submit"
+                class="submit-btn">
+                SEND ENQUIRY
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <strong>SpaceX Automation</strong>.
+        All Rights Reserved.
+    </p>
+
+    <p>
+        Compact & Efficient | Smart Engineering | Reliable Performance
+    </p>
+
+</footer>
+
+</body>
+</html>
