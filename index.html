@@ -1,440 +1,556 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SpaceX Automation | Automated Parking Systems</title>
-
-    <meta name="description"
-          content="SpaceX Automation - Compact, efficient and reliable automated parking systems. Rotary, Puzzle, Tower and Stacker parking solutions.">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #111619;
-            color: #ffffff;
-            line-height: 1.6;
-        }
-
-        /* NAVIGATION */
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(17, 22, 25, 0.97);
-            border-bottom: 1px solid #333;
-            padding: 15px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .nav-logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #ffd21c;
-        }
-
-        .nav-logo span {
-            color: white;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-        }
-
-        nav a:hover {
-            color: #ffd21c;
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            padding: 80px 8%;
-            background:
-                linear-gradient(rgba(10, 14, 16, 0.88),
-                rgba(10, 14, 16, 0.95));
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .small-title {
-            color: #ffd21c;
-            font-weight: bold;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            font-size: clamp(45px, 7vw, 85px);
-            line-height: 1;
-            margin-bottom: 25px;
-        }
-
-        h1 span {
-            color: #ffd21c;
-        }
-
-        .hero p {
-            color: #c9c9c9;
-            font-size: 20px;
-            max-width: 650px;
-            margin-bottom: 35px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn-primary {
-            background: #ffd21c;
-            color: #111;
-        }
-
-        .btn-primary:hover {
-            background: #ffffff;
-        }
-
-        .btn-outline {
-            border: 1px solid #ffd21c;
-            color: #ffd21c;
-        }
-
-        .btn-outline:hover {
-            background: #ffd21c;
-            color: #111;
-        }
-
-        /* COMMON */
-
-        section {
-            padding: 90px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-
-        .section-title p {
-            color: #aaa;
-        }
-
-        /* ABOUT */
-
-        .about {
-            background: #171d20;
-        }
-
-        .about-container {
-            max-width: 1000px;
-            margin: auto;
-            text-align: center;
-        }
-
-        .about-container p {
-            color: #cfcfcf;
-            font-size: 18px;
-            margin-bottom: 20px;
-        }
-
-        .highlight {
-            color: #ffd21c;
-            font-weight: bold;
-        }
-
-        /* SERVICES */
-
-        .services {
-            background: #101416;
-        }
-
-        .service-grid {
-            max-width: 1100px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .service-card {
-            background: #1c2327;
-            border: 1px solid #30383d;
-            border-radius: 10px;
-            text-align: center;
-            transition: 0.3s;
-            overflow: hidden;
-        }
-
-        .service-image {
-            display: block;
-            width: 100%;
-            height: 190px;
-            object-fit: contain;
-            background: #ffffff;
-            padding: 10px;
-        }
-
-        .service-card-content {
-            padding: 25px 20px 30px;
-        }
-
-        .product-config {
-            color: #ffd21c !important;
-            margin-top: 10px;
-            font-size: 13px !important;
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: #ffd21c;
-        }
-
-        .service-icon {
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
-
-        .service-card h3 {
-            color: #ffd21c;
-            margin-bottom: 10px;
-        }
-
-        .service-card p {
-            color: #aaa;
-            font-size: 14px;
-        }
-
-        /* WHY US */
-
-        .why-us {
-            background: #171d20;
-        }
-
-        .why-grid {
-            max-width: 1000px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .why-card {
-            padding: 30px;
-            border-left: 3px solid #ffd21c;
-            background: #20272b;
-        }
-
-        .why-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .why-card p {
-            color: #aaa;
-            font-size: 15px;
-        }
-
-        /* CONTACT */
-
-        .contact {
-            background: #0d1113;
-        }
-
-        .contact-container {
-            max-width: 1050px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-        }
-
-        .contact-info h3 {
-            font-size: 30px;
-            margin-bottom: 20px;
-        }
-
-        .contact-info p {
-            color: #bbb;
-            margin-bottom: 15px;
-        }
-
-        .contact-item {
-            margin: 20px 0;
-        }
-
-        .contact-item strong {
-            color: #ffd21c;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .contact-item a {
-            color: white;
-            text-decoration: none;
-        }
-
-        .contact-item a:hover {
-            color: #ffd21c;
-        }
-
-        /* FORM */
-
-        form {
-            background: #1b2226;
-            padding: 30px;
-            border-radius: 10px;
-            border: 1px solid #30383d;
-        }
-
-        form h3 {
-            margin-bottom: 20px;
-            font-size: 25px;
-        }
-
-        input,
-        textarea,
-        select {
-            width: 100%;
-            padding: 14px;
-            margin-bottom: 15px;
-            background: #101416;
-            border: 1px solid #3b4449;
-            border-radius: 5px;
-            color: white;
-            font-size: 15px;
-        }
-
-        textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        input:focus,
-        textarea:focus,
-        select:focus {
-            outline: none;
-            border-color: #ffd21c;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 5px;
-            background: #ffd21c;
-            color: #111;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background: white;
-        }
-
-        /* FOOTER */
-
-        footer {
-            background: #090c0d;
-            padding: 30px 8%;
-            text-align: center;
-            color: #777;
-            font-size: 14px;
-        }
-
-        footer strong {
-            color: #ffd21c;
-        }
-
-        /* TABLET */
-
-        @media (max-width: 1050px) {
-            .service-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        /* MOBILE */
-
-        @media (max-width: 800px) {
-
-            nav {
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            nav ul {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .hero {
-                min-height: 75vh;
-                padding: 70px 7%;
-            }
-
-            .hero p {
-                font-size: 17px;
-            }
-
-            section {
-                padding: 65px 7%;
-            }
-
-            .service-grid,
-            .why-grid,
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title h2 {
-                font-size: 34px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Space and Automation | Smart Parking Solutions</title>
+<meta name="description" content="Space and Automation offers automated parking solutions for residential and commercial developments. Contact us to discuss your parking requirements.">
+<meta name="theme-color" content="#101d2b">
+
+<style>
+:root {
+    --navy: #101d2b;
+    --navy-light: #1c3045;
+    --orange: #ed8b27;
+    --light: #f5f7fa;
+    --white: #ffffff;
+    --text: #263445;
+    --muted: #687687;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+}
+
+.nav-container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav ul {
+    display: flex;
+    gap: 27px;
+    list-style: none;
+}
+
+nav ul a {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+nav ul a:hover {
+    color: var(--orange);
+}
+
+/* HERO */
+
+.hero {
+    background:
+        linear-gradient(110deg, rgba(9,22,36,0.97), rgba(20,43,63,0.90));
+    color: white;
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 90px 0;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero p {
+    max-width: 650px;
+    color: #d4dce5;
+    font-size: 18px;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: var(--orange);
+    color: #101820;
+}
+
+.btn-primary:hover {
+    background: white;
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--navy);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.about-content strong {
+    color: var(--navy);
+}
+
+/* PRODUCTS */
+
+.products {
+    background: var(--light);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #e5e9ee;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(16,29,43,0.10);
+    border-color: var(--orange);
+}
+
+.product-image {
+    height: 225px;
+    background: #edf0f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.image-placeholder {
+    color: #8995a2;
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+}
+
+.product-info {
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-info h3 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.product-link {
+    color: #b96912;
+    font-size: 13px;
+    font-weight: bold;
+    display: inline-block;
+    width: fit-content;
+}
+
+.product-link:hover {
+    color: var(--navy);
+}
+
+/* SERVICES */
+
+.services {
+    background: white;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.service-box {
+    padding: 30px;
+    border: 1px solid #e5e9ee;
+    border-left: 4px solid var(--orange);
+    background: #fafbfd;
+    border-radius: 4px;
+}
+
+.service-box h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.service-box p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* WHY US */
+
+.why-us {
+    background: var(--navy);
+    color: white;
+}
+
+.why-us .section-heading h2 {
+    color: white;
+}
+
+.why-us .section-heading p {
+    color: #c3ced9;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    padding: 28px;
+    background: var(--navy-light);
+    border-top: 3px solid var(--orange);
+    border-radius: 4px;
+}
+
+.why-card h3 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+.why-card p {
+    color: #c3ced9;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--light);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-size: 27px;
+    color: var(--navy);
+    margin-bottom: 5px;
+}
+
+.contact-info > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin: 19px 0;
+    color: var(--muted);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.contact-item strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.contact-item a {
+    color: var(--text);
+}
+
+.contact-item a:hover {
+    color: var(--orange);
+}
+
+/* ENQUIRY FORM */
+
+form {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e1e6ec;
+    border-radius: 7px;
+    box-shadow: 0 8px 25px rgba(16,29,43,0.05);
+}
+
+form h3 {
+    color: var(--navy);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #d8dee6;
+    border-radius: 4px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--orange);
+    border: none;
+    border-radius: 4px;
+    color: #111820;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+#form-status {
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #091522;
+    color: #aeb9c5;
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 13px;
+}
+
+footer strong {
+    color: white;
+}
+
+footer p + p {
+    margin-top: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .nav-container {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav ul {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 70px 0;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .product-grid,
+    .service-grid,
+    .why-grid,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 230px;
+    }
+
+    form {
+        padding: 22px;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -442,384 +558,571 @@
 <!-- NAVIGATION -->
 
 <nav>
-    <div class="nav-logo">
-        SpaceX <span>Automation</span>
+    <div class="nav-container">
+        <a href="#home" class="logo">Space <span>and Automation</span></a>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Solutions</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </div>
-
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Solutions</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
 </nav>
-
 
 <!-- HERO -->
 
 <section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
 
-    <div class="hero-content">
+            <div class="eyebrow">Automated Parking Solutions</div>
 
-        <div class="small-title">
-            Automated Parking Systems
+            <h1>
+                Smarter Parking.<br>
+                <span>Better Space.</span>
+            </h1>
+
+            <p>
+                Making parking more efficient through smart,
+                space-conscious automated parking solutions
+                for modern developments.
+            </p>
+
+            <div class="buttons">
+                <a href="#contact" class="btn btn-primary">
+                    Discuss Your Project
+                </a>
+
+                <a href="#products" class="btn btn-outline">
+                    Explore Solutions
+                </a>
+            </div>
+
         </div>
-
-        <h1>
-            Compact.<br>
-            <span>Efficient.</span><br>
-            Smart.
-        </h1>
-
-        <p>
-            SpaceX Automation provides compact and efficient
-            automated parking solutions designed to maximize
-            space, improve convenience and deliver reliable
-            performance.
-        </p>
-
-        <div class="buttons">
-            <a href="#contact" class="btn btn-primary">
-                Get a Quote
-            </a>
-
-            <a href="#services" class="btn btn-outline">
-                View Solutions
-            </a>
-        </div>
-
     </div>
-
 </section>
-
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
+    <div class="container">
 
-    <div class="section-title">
-        <h2>About SpaceX Automation</h2>
-        <p>Smart parking. Better use of space.</p>
+        <div class="section-heading">
+            <div class="eyebrow">About Us</div>
+            <h2>Making Better Use of Every Space</h2>
+            <p>Smart parking solutions for evolving urban requirements.</p>
+        </div>
+
+        <div class="about-content">
+
+            <p>
+                <strong>Space and Automation</strong> focuses on
+                automated parking solutions and efficient use
+                of available parking space.
+            </p>
+
+            <p>
+                We work towards addressing the parking requirements
+                of residential, commercial and other developments
+                through a range of automated parking solutions.
+            </p>
+
+            <p>
+                Our approach is centred on compact and efficient
+                solutions, smart engineering and reliable performance.
+            </p>
+
+        </div>
     </div>
-
-    <div class="about-container">
-
-        <p>
-            <span class="highlight">SpaceX Automation</span>
-            specializes in automated parking systems and
-            compact parking solutions.
-        </p>
-
-        <p>
-            Our systems are designed to help businesses,
-            residential projects and commercial developments
-            make better use of limited parking space.
-        </p>
-
-        <p>
-            We focus on
-            <span class="highlight">
-                smart engineering, reliable performance
-                and efficient space utilization.
-            </span>
-        </p>
-
-    </div>
-
 </section>
 
+<!-- PARKING SOLUTIONS -->
+
+<section class="products" id="products">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Our Solutions</div>
+            <h2>Explore Our Parking Solutions</h2>
+            <p>
+                A range of automated parking solutions for
+                different project requirements.
+            </p>
+        </div>
+
+        <div class="product-grid">
+
+            <!-- ROTARY -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/rotary_park.png"
+                         alt="Rotary Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Rotary Parking System</h3>
+                    <p>
+                        A compact automated parking solution
+                        designed for efficient use of vertical space.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- HORIZONTAL CIRCULATION -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/circulation_park.png"
+                         alt="Rotary Parking Solution"
+                         loading="lazy">
+                </div>             
+
+                <div class="product-info">
+                    <h3>Horizontal Circulation Parking</h3>
+                    <p>
+                        Automated parking solutions for
+                        suitable ground-level and basement layouts.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- PUZZLE -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/puzzle_park.png"
+                         alt="Puzzle Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Puzzle Parking System</h3>
+                    <p>
+                        A space-efficient automated parking
+                        solution for a variety of developments.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- TOWER -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/tower_eleveated_park.png"
+                         alt="Tower Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Tower Parking System</h3>
+                    <p>
+                        Vertical parking solutions designed
+                        to make effective use of limited land area.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- STACK -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/stack_park.png"
+                         alt="Stack Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Stack Parking System</h3>
+                    <p>
+                        Practical vehicle stacking solutions
+                        for residential and commercial projects.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- CANTILEVER -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/cantilever_park.png"
+                         alt="Cantilever Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Cantilever Parking System</h3>
+                    <p>
+                        A specialised parking solution for
+                        selected site layouts and project needs.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- PIT STACK -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/hide_collapsible_park.png"
+                         alt="Pit-Stack Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Pit-Stack Parking System</h3>
+                    <p>
+                        Parking solutions that make use of
+                        suitable underground space.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- CHESS / CART -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/chess_cart_park.png"
+                         alt="Chess Cart Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Chess / Cart Parking System</h3>
+                    <p>
+                        An automated parking option for
+                        projects with specific space requirements.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- SHUTTLE -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="images/shuttle_park.png"
+                         alt="Shuttle Parking Solution"
+                         loading="lazy">
+                </div>
+
+                <div class="product-info">
+                    <h3>Shuttle Parking System</h3>
+                    <p>
+                        Automated parking solutions for
+                        developments requiring organised vehicle storage.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+            <!-- HIDE / COLLAPSIBLE -->
+
+            <article class="product-card">
+                <div class="product-image">
+                    <div class="image-placeholder">
+                        Image coming soon
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <h3>Hide / Collapsible Parking</h3>
+                    <p>
+                        Space-conscious parking solutions
+                        for selected project applications.
+                    </p>
+                    <a href="#contact" class="product-link">
+                        Enquire About This Solution →
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
 
 <!-- SERVICES -->
 
 <section class="services" id="services">
+    <div class="container">
 
-    <div class="section-title">
-        <h2>Our Parking Solutions</h2>
-        <p>Choose the right automated parking system for your space.</p>
+        <div class="section-heading">
+            <div class="eyebrow">Additional Support</div>
+            <h2>Services & Developments</h2>
+            <p>
+                Support for existing systems and evolving
+                parking requirements.
+            </p>
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-box">
+                <h3>AMC, Repairs & Modernization</h3>
+                <p>
+                    Maintenance, repair and modernization
+                    services for existing parking systems.
+                    Contact us to discuss your requirements.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <h3>Upcoming Parking Solutions</h3>
+                <p>
+                    We continue to explore solutions for
+                    changing parking needs and modern developments.
+                    Get in touch to learn more.
+                </p>
+            </div>
+
+        </div>
     </div>
-
-    <div class="service-grid">
-
-
-        <div class="service-card">
-            <img class="service-image" src="images/rotary_park.png" alt="Rotary Parking System">
-            <div class="service-card-content">
-                <h3>Rotary Parking Systems</h3>
-                <p>Automated rotary parking systems designed to maximize vertical parking capacity in a compact footprint.</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <img class="service-image" src="images/circulation_park.png" alt="Rotary Parking System">
-            <div class="service-card-content">
-                <h3>Horizontal Circulation Parking Systems</h3>
-                <p>Horizontal circulation parking solutions for open-ground (OG) and basement parking layouts.</p>
-                <p class="product-config">OG / Basement</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <img class="service-image" src="images/puzzle_park.png" alt="Puzzle Parking System">
-            <div class="service-card-content">
-                <h3>Puzzle Parking Systems</h3>
-                <p>Flexible automated puzzle parking solutions that make efficient use of available horizontal and vertical space.</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <img class="service-image" src="images/tower_eleveated_park.png" alt="Tower Parking System">
-            <div class="service-card-content">
-                <h3>Tower Parking Systems</h3>
-                <p>Vertical automated parking towers designed to provide high-capacity parking within a compact footprint.</p>
-                <p class="product-config">TPS – RCC / Steel Structure</p>
-                <p class="product-config">Configurations: 0:1 | 1:1 | 1-2 | 2:2</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <img class="service-image" src="images/stack_park.png" alt="Stack Parking System">
-            <div class="service-card-content">
-                <h3>Stack Parking Systems</h3>
-                <p>Practical vehicle stacker systems for residential, commercial and space-constrained locations.</p>
-                <p class="product-config">Models: SPS-G1 | SPS-G2 | SPS-G3</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <img class="service-image" src="images/cantilever_park.png" alt="Cantilever Parking System">
-            <div class="service-card-content">
-                <h3>Cantilever Parking System</h3>
-                <p>A cantilever-style parking solution designed to suit specific site and vehicle-parking requirements.</p>
-                <p class="product-config">Model: CPS-G1</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <img class="service-image" src="images/hide_collapsible_park.png" alt="Pit-Stack Parking System">
-            <div class="service-card-content">
-                <h3>Pit-Stack Parking Systems</h3>
-                <p>Pit-based stack parking solutions that use underground space to increase available parking capacity.</p>
-                <p class="product-config">Models: SPS-P1G | SPS-P2G | SPS-P1G1 | SPS-P2G1</p>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="service-card-content">
-                <h3>AMC, Repairs &amp; Modernization</h3>
-                <p>Annual maintenance, repair and modernization services for existing parking systems.</p>
-            </div>
-        </div>
-
-    </div>
-
 </section>
-
 
 <!-- WHY US -->
 
 <section class="why-us">
+    <div class="container">
 
-    <div class="section-title">
-        <h2>Why SpaceX Automation?</h2>
+        <div class="section-heading">
+            <div class="eyebrow">Our Approach</div>
+            <h2>Why Space and Automation?</h2>
+            <p>
+                Focused on creating practical parking solutions.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <h3>Compact & Efficient</h3>
+                <p>
+                    Solutions focused on making better
+                    use of available parking space.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Smart Engineering</h3>
+                <p>
+                    An engineering-focused approach to
+                    different parking requirements.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <h3>Reliable Performance</h3>
+                <p>
+                    A focus on practical solutions
+                    and dependable performance.
+                </p>
+            </div>
+
+        </div>
     </div>
-
-    <div class="why-grid">
-
-        <div class="why-card">
-            <h3>Compact Solutions</h3>
-            <p>
-                Designed to maximize parking capacity
-                without requiring excessive space.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>Smart Engineering</h3>
-            <p>
-                Engineering-focused parking systems
-                designed around practical requirements.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <h3>Reliable Performance</h3>
-            <p>
-                Solutions focused on dependable
-                day-to-day parking operation.
-            </p>
-        </div>
-
-    </div>
-
 </section>
-
 
 <!-- CONTACT -->
 
 <section class="contact" id="contact">
+    <div class="container">
 
-    <div class="section-title">
-
-        <h2>Let's Discuss Your Project</h2>
-
-        <p>
-            Have a parking requirement?
-            Send us your enquiry.
-        </p>
-
-    </div>
-
-
-    <div class="contact-container">
-
-
-        <!-- CONTACT DETAILS -->
-
-        <div class="contact-info">
-
-            <h3>K VINAY</h3>
-
+        <div class="section-heading">
+            <div class="eyebrow">Contact Us</div>
+            <h2>Let's Discuss Your Project</h2>
             <p>
-                Founder & Partner
+                Share your parking requirements with our team.
             </p>
-
-            <div class="contact-item">
-
-                <strong>Phone</strong>
-
-                <a href="tel:+917760740298">
-                    +91 7760 740298
-                </a>
-
-            </div>
-
-
-            <div class="contact-item">
-
-                <strong>Email</strong>
-
-                <a href="mailto:design.kvinay@gmail.com">
-                    design.kvinay@gmail.com
-                </a>
-
-            </div>
-
-
-            <div class="contact-item">
-
-                <strong>Address</strong>
-
-                107, Richard Compound,<br>
-                Vasa Patha, Opp. Armstrong Construction (I) Pvt. Ltd.,<br>
-                Vasai East, Palghar - 401208
-            </div>
-
-
-            <div class="contact-item">
-
-                <strong>Website</strong>
-
-                <a href="https://www.spaceandautomation.com"
-                   target="_blank">
-                    www.spaceandautomation.com
-                </a>
-
-            </div>
-
         </div>
 
+        <div class="contact-container">
 
+            <div class="contact-info">
 
-<!-- ENQUIRY FORM -->
+                <h3>K VINAY</h3>
+                <p>Founder & Partner</p>
 
-<form id="enquiry-form"
-      action="https://formspree.io/f/mzegklav"
-      method="POST">
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    <a href="tel:+917760740298">
+                        +91 7760 740298
+                    </a>
+                </div>
 
-    <h3>Send an Enquiry</h3>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:design.kvinay@gmail.com">
+                        design.kvinay@gmail.com
+                    </a>
+                </div>
 
-    <input type="text" name="name"
-           placeholder="Your Name" required>
+                <div class="contact-item">
+                    <strong>Address</strong>
+                    107, Richard Compound,<br>
+                    Vasa Patha, Opp. Armstrong Construction (I) Pvt. Ltd.,<br>
+                    Vasai East, Palghar - 401208
+                </div>
 
-    <input type="email" name="email"
-           placeholder="Your Email" required>
+                <div class="contact-item">
+                    <strong>Website</strong>
+                    <a href="https://www.spaceandautomation.com"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        www.spaceandautomation.com
+                    </a>
+                </div>
 
-    <input type="tel" name="phone"
-           placeholder="Phone Number">
+            </div>
 
-    <select name="parking_solution">
-        <option value="">Select Parking Solution</option>
-        <option value="Rotary">Rotary</option>
-        <option value="Puzzle">Puzzle</option>
-        <option value="Tower">Tower</option>
-        <option value="Stacker">Stacker</option>
-        <option value="Not Sure">Not Sure</option>
-    </select>
+            <!-- ENQUIRY FORM -->
 
-    <textarea name="message"
-              placeholder="Tell us about your parking requirement..."
-              required></textarea>
+            <form id="enquiry-form"
+                  action="https://formspree.io/f/mzegklav"
+                  method="POST">
 
-    <button type="submit" class="submit-btn">
-        SEND ENQUIRY
-    </button>
+                <h3>Send an Enquiry</h3>
 
-    <p id="form-status" role="status"
-       aria-live="polite" style="margin-top:15px;"></p>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    autocomplete="name"
+                    required>
 
-</form>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    autocomplete="email"
+                    required>
 
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    autocomplete="tel">
+
+                <select name="parking_solution" required>
+                    <option value="">Select Parking Solution</option>
+                    <option value="Rotary Parking">Rotary Parking</option>
+                    <option value="Horizontal Circulation Parking">
+                        Horizontal Circulation Parking
+                    </option>
+                    <option value="Puzzle Parking">Puzzle Parking</option>
+                    <option value="Tower Parking">Tower Parking</option>
+                    <option value="Stack Parking">Stack Parking</option>
+                    <option value="Cantilever Parking">Cantilever Parking</option>
+                    <option value="Pit-Stack Parking">Pit-Stack Parking</option>
+                    <option value="Chess / Cart Parking">Chess / Cart Parking</option>
+                    <option value="Shuttle Parking">Shuttle Parking</option>
+                    <option value="Hide / Collapsible Parking">
+                        Hide / Collapsible Parking
+                    </option>
+                    <option value="AMC / Repairs / Modernization">
+                        AMC / Repairs / Modernization
+                    </option>
+                    <option value="Other / Not Sure">Other / Not Sure</option>
+                </select>
+
+                <textarea
+                    name="message"
+                    placeholder="Tell us about your project or parking requirement..."
+                    required></textarea>
+
+                <button type="submit" class="submit-btn">
+                    SEND ENQUIRY
+                </button>
+
+                <p id="form-status"
+                   role="status"
+                   aria-live="polite"
+                   style="margin-top:15px;"></p>
+
+            </form>
+
+        </div>
     </div>
-
 </section>
-
 
 <!-- FOOTER -->
 
 <footer>
-
     <p>
-        © 2026 <strong>SpaceX Automation</strong>.
+        © 2026 <strong>Space and Automation</strong>.
         All Rights Reserved.
     </p>
 
     <p>
         Compact & Efficient | Smart Engineering | Reliable Performance
     </p>
-
 </footer>
+
+<!-- FORM SUBMISSION -->
 
 <script>
 const form = document.getElementById("enquiry-form");
-const status = document.getElementById("form-status");
+const statusMessage = document.getElementById("form-status");
 
 form.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const button = form.querySelector("button[type='submit']");
+
     button.disabled = true;
     button.textContent = "SENDING...";
+
+    statusMessage.textContent = "";
 
     try {
         const response = await fetch(form.action, {
             method: "POST",
             body: new FormData(form),
-            headers: { "Accept": "application/json" }
+            headers: {
+                "Accept": "application/json"
+            }
         });
 
         if (response.ok) {
             form.reset();
-            status.style.color = "#ffd21c";
-            status.textContent =
+            statusMessage.style.color = "#25834a";
+            statusMessage.textContent =
                 "Thank you! Your enquiry has been submitted successfully.";
         } else {
-            status.style.color = "#ff7777";
-            status.textContent =
+            statusMessage.style.color = "#c0392b";
+            statusMessage.textContent =
                 "Something went wrong. Please try again.";
         }
+
     } catch (error) {
-        status.style.color = "#ff7777";
-        status.textContent =
+        statusMessage.style.color = "#c0392b";
+        statusMessage.textContent =
             "Unable to submit. Please check your internet connection.";
     }
 
