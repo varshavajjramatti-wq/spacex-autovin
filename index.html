@@ -195,17 +195,36 @@
             max-width: 1100px;
             margin: auto;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 20px;
         }
 
         .service-card {
             background: #1c2327;
             border: 1px solid #30383d;
-            padding: 35px 20px;
             border-radius: 10px;
             text-align: center;
             transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .service-image {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 10px;
+        }
+
+        .service-card-content {
+            padding: 25px 20px 30px;
+        }
+
+        .product-config {
+            color: #ffd21c !important;
+            margin-top: 10px;
+            font-size: 13px !important;
         }
 
         .service-card:hover {
@@ -369,6 +388,14 @@
             color: #ffd21c;
         }
 
+        /* TABLET */
+
+        @media (max-width: 1050px) {
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
         /* MOBILE */
 
         @media (max-width: 800px) {
@@ -513,63 +540,73 @@
 
     <div class="service-grid">
 
+
         <div class="service-card">
-
-            <div class="service-icon">↻</div>
-
-            <h3>Rotary</h3>
-
-            <p>
-                Automated rotary parking systems
-                designed to maximize vertical parking
-                capacity in limited areas.
-            </p>
-
+            <img class="service-image" src="images/circulation_park.png" alt="Rotary Parking System">
+            <div class="service-card-content">
+                <h3>Rotary Parking Systems</h3>
+                <p>Automated rotary parking systems designed to maximize vertical parking capacity in a compact footprint.</p>
+            </div>
         </div>
 
-
         <div class="service-card">
-
-            <div class="service-icon">▦</div>
-
-            <h3>Puzzle</h3>
-
-            <p>
-                Flexible puzzle parking solutions
-                that efficiently use available
-                horizontal and vertical space.
-            </p>
-
+            <div class="service-card-content">
+                <h3>Horizontal Circulation Parking Systems</h3>
+                <p>Horizontal circulation parking solutions for open-ground (OG) and basement parking layouts.</p>
+                <p class="product-config">OG / Basement</p>
+            </div>
         </div>
 
-
         <div class="service-card">
-
-            <div class="service-icon">▥</div>
-
-            <h3>Tower</h3>
-
-            <p>
-                Vertical automated parking towers
-                offering high-capacity parking
-                within a compact footprint.
-            </p>
-
+            <img class="service-image" src="images/puzzle_park.png" alt="Puzzle Parking System">
+            <div class="service-card-content">
+                <h3>Puzzle Parking Systems</h3>
+                <p>Flexible automated puzzle parking solutions that make efficient use of available horizontal and vertical space.</p>
+            </div>
         </div>
 
+        <div class="service-card">
+            <img class="service-image" src="images/tower_eleveated_park.png" alt="Tower Parking System">
+            <div class="service-card-content">
+                <h3>Tower Parking Systems</h3>
+                <p>Vertical automated parking towers designed to provide high-capacity parking within a compact footprint.</p>
+                <p class="product-config">TPS – RCC / Steel Structure</p>
+                <p class="product-config">Configurations: 0:1 | 1:1 | 1-2 | 2:2</p>
+            </div>
+        </div>
 
         <div class="service-card">
+            <img class="service-image" src="images/stack_park.png" alt="Stack Parking System">
+            <div class="service-card-content">
+                <h3>Stack Parking Systems</h3>
+                <p>Practical vehicle stacker systems for residential, commercial and space-constrained locations.</p>
+                <p class="product-config">Models: SPS-G1 | SPS-G2 | SPS-G3</p>
+            </div>
+        </div>
 
-            <div class="service-icon">▤</div>
+        <div class="service-card">
+            <img class="service-image" src="images/cantilever_park.png" alt="Cantilever Parking System">
+            <div class="service-card-content">
+                <h3>Cantilever Parking System</h3>
+                <p>A cantilever-style parking solution designed to suit specific site and vehicle-parking requirements.</p>
+                <p class="product-config">Model: CPS-G1</p>
+            </div>
+        </div>
 
-            <h3>Stacker</h3>
+        <div class="service-card">
+            <img class="service-image" src="images/hide_collapsible_park.png" alt="Pit-Stack Parking System">
+            <div class="service-card-content">
+                <h3>Pit-Stack Parking Systems</h3>
+                <p>Pit-based stack parking solutions that use underground space to increase available parking capacity.</p>
+                <p class="product-config">Models: SPS-P1G | SPS-P2G | SPS-P1G1 | SPS-P2G1</p>
+            </div>
+        </div>
 
-            <p>
-                Practical vehicle stacker systems
-                for residential, commercial and
-                space-constrained locations.
-            </p>
-
+        <div class="service-card">
+            <div class="service-card-content">
+                <h3>AMC, Repairs &amp; Modernization</h3>
+                <p>Annual maintenance, repair and modernization services for existing parking systems.</p>
+            </div>
         </div>
 
     </div>
